@@ -1,0 +1,7 @@
+steps:
+- script: |
+    docker login -u $(DOCKER_USER) -p $(DOCKER_PASS)
+    docker build -t rmunerap/app-hola-mundo:$(Build.BuildId) .
+    docker tag rmunerap/app-hola-mundo:$(Build.BuildId) rmunerap/app-hola-mundo:latest
+    docker push rmunerap/app-hola-mundo:latest
+  displayName: Docker Build & Push

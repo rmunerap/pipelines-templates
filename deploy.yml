@@ -1,0 +1,4 @@
+steps:
+- script: |
+    kubectl apply -f k8s/
+  displayName: Deploy to Kubernetes
